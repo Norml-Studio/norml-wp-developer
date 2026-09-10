@@ -1,5 +1,10 @@
 # changelog
 
+## 1.3.0 - Sep 9, 2026
+
+Add Squarespace/mirror/HTML migration routing and a verified local-only onboarding recipe. Separate editable rebuilding from capture, and defer hosting requirements until remote onboarding. Explain full-site launch, content transfer and DNS verification.
+
+
 ## [1.2.1] — Aug 29, 2026 — Max Tymoshyn
 
 Renamed the public repository to `norml-wordpress-copilot-advanced` so the

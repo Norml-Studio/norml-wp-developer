@@ -1,5 +1,7 @@
 # Norml WordPress Copilot Advanced — onboarding
 
+**Starting locally before choosing hosting?** Use the [local-only migration recipe](development-guides/squarespace-to-wordpress.md). It supports Squarespace captures and HTML mockups, verifies Local and the theme, and keeps remote deployment disabled until full onboarding passes. The hosting-connected steps below apply when you are ready to connect a server.
+
 Installed skill: `norml-wp-developer`.
 
 Run onboarding once per WordPress theme repository. It connects the local theme,

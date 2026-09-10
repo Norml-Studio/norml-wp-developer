@@ -1,5 +1,11 @@
 # Norml WordPress Copilot Advanced
 
+Rebuild a Squarespace capture or HTML mockup as editable WordPress in Local, then
+connect hosting and launch. Start with the [local-only migration recipe][migration];
+GitHub and hosting are required when you move to remote work.
+
+[Get the skill on Norml Studio](https://norml.studio/skills/wordpress-copilot-advanced).
+
 Public product name: **Norml WordPress Copilot Advanced**. Installed skill:
 `norml-wp-developer`.
 
@@ -8,14 +14,15 @@ The installed slug remains `norml-wp-developer` so existing installations,
 project configuration, and generated documentation continue to work.
 
 The CLI-only Norml WordPress Copilot for theme development, GitHub, SSH, WP-CLI,
-environment sync, CI/CD, staging, and production deployment. It connects a project
-once, analyzes the live WordPress application plus the local theme, and stores the
-durable project knowledge inside the theme repository.
+environment sync, CI/CD, staging, and production deployment. It records verified
+local capabilities first, then analyzes the remote WordPress application when hosting
+is connected. Project knowledge stays inside the theme repository.
 
 ## What it does
 
+- Rebuilds mirrors and HTML mockups as editable WordPress with local-only onboarding.
 - Connects a local WordPress theme to its GitHub repository and hosting server.
-- Verifies production SSH and remote WP-CLI before onboarding can finish.
+- Verifies production SSH and remote WP-CLI before hosting onboarding can finish.
 - Generates `.claude/capabilities.md`, `.claude/architecture.md`, and a five-file
   architecture snapshot inside the theme repo.
 - Develops Sage or inherited themes using the correct project mode.
@@ -40,32 +47,46 @@ and Gemini CLI. It does not run in Claude Desktop / Cowork.
 
 ## Install
 
+Run the install command from the target project folder. It installs the skill for
+that project; start your terminal agent from the same project.
+
 Claude Code:
 
 ```bash
-npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -g -a claude-code
+npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -a claude-code
 ```
 
 Codex:
 
 ```bash
-npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -g -a codex
+npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -a codex
 ```
 
 Gemini CLI:
 
 ```bash
-npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -g -a gemini-cli
+npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -a gemini-cli
 ```
 
-Then open the CLI in a theme root and say:
+Start [Local](https://localwp.com/), open the CLI in the destination theme folder,
+and choose one route:
 
-> Set up this project for Norml WordPress Copilot Advanced.
+> Use WordPress Copilot Advanced in local-only mode. Inspect my Local site and this
+> mirror, propose the editable WordPress structure, then rebuild the agreed pages.
+
+When the local site is approved and you are ready to connect hosting:
+
+> My local site is approved. Run hosting-connected onboarding and prepare a full-site
+> launch plan including content, uploads, plugins, redirects and backup verification.
 
 See [`install.md`](.claude/skills/norml-wp-developer/install.md) and
 [`onboarding.md`](.claude/skills/norml-wp-developer/onboarding.md).
 
-## What onboarding creates
+## What hosting onboarding creates
+
+Local-only mode first creates a smaller project record with `stage: local-only`;
+remote GitHub, SSH, WP-CLI, staging and production remain unconfigured and deployment
+is disabled. The full connected record follows hosting onboarding.
 
 ```text
 {theme-root}/.claude/
@@ -88,14 +109,14 @@ Connection metadata stays in
 `~/.config/norml-wp-developer/projects/{slug}.json`; secrets stay in GitHub's auth
 store, ssh-agent, the OS secret store, and `~/.ssh/`. No secret enters `.claude/`.
 
-## First analysis
+## Hosting-connected analysis
 
 The bundled scanner uses fixed, read-only WP-CLI commands over SSH and a bounded
 local theme inventory. It records WordPress/PHP/WP-CLI versions, site URLs, active
 theme, plugins, updates, post types, taxonomies, counts, menus, stack signals,
 GitHub access, SSH access, and current blockers.
 
-Onboarding fails closed if GitHub, production SSH, or remote WP-CLI cannot be
+Hosting onboarding fails closed if GitHub, production SSH, or remote WP-CLI cannot be
 verified. Run the scan again after infrastructure or architecture changes.
 
 ## Safety boundary
@@ -113,7 +134,9 @@ verified. Run the scan again after infrastructure or architecture changes.
 - [Visual one-pager](.claude/skills/norml-wp-developer/readme.html)
 - [Installation](.claude/skills/norml-wp-developer/install.md)
 - [Onboarding](.claude/skills/norml-wp-developer/onboarding.md)
-- [Changelog](.claude/skills/norml-wp-developer/changelog.md) — current version 1.2.1
+- [Changelog](.claude/skills/norml-wp-developer/changelog.md) — current version 1.3.0
+
+[migration]: .claude/skills/norml-wp-developer/development-guides/squarespace-to-wordpress.md
 
 ## License
 

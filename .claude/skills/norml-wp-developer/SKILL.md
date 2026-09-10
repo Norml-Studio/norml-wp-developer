@@ -1,9 +1,10 @@
 ---
 name: norml-wp-developer
-version: 1.2.1
+version: 1.3.0
 requires_onboarding: true
 description: >
-  Norml WordPress Copilot Advanced: the CLI-only WordPress development
+  Norml WordPress Copilot Advanced: rebuild Squarespace captures and HTML mockups
+  as editable WordPress in Local, with local-only onboarding before hosting. The CLI-only WordPress development
   skill for Claude Code, Codex, and Gemini CLI. Develop themes locally
   and deploy through SSH + Git + GitHub Actions. WP Local is the default
   local environment (DDEV / Lando / Valet recognized too). Per-project
@@ -34,7 +35,9 @@ Installed skill: `norml-wp-developer`.
 > skill. Desktop users should use Norml WordPress Copilot (`norml-wp-manager`),
 > which operates through the WordPress REST API.
 
-> **Requires onboarding.** Before this skill can do anything, the user must
+> **Local-only migration exception:** For Squarespace-to-WordPress or HTML-to-WordPress builds before hosting exists, start with [the migration recipe](development-guides/squarespace-to-wordpress.md). It creates a verified local-only contract and disables every remote operation until normal hosting-connected onboarding passes.
+
+> **Requires hosting-connected onboarding for remote work.** Before this skill can perform hosting-connected work, the user must
 > run `onboarding.md` once per project on their machine. If
 > `~/.config/norml-wp-developer/projects/{slug}.json` is missing for the
 > project they're asking about, hard-stop and point at `onboarding.md`.
@@ -79,6 +82,9 @@ Installed skill: `norml-wp-developer`.
 > developer has explicitly chosen it for a specific operation.
 
 ## When to use
+
+For "migrate my Squarespace website", "turn this mirror into WordPress", or
+"build this HTML mockup in WordPress", read [Squarespace to WordPress](development-guides/squarespace-to-wordpress.md) first.
 
 Any request to **build, modify, or deploy theme code** for a WordPress
 site. Typical asks:
@@ -126,8 +132,7 @@ Done once per project. Outputs:
 - `.claude/` scaffolded inside the theme repo with `CLAUDE.md`,
   `capabilities.md`, `architecture.md`, `ci-cd.md`, rolling changelog,
   and generated architecture docs.
-- CI/CD pattern chosen + `.github/workflows/` (or
-  `.bitbucket-pipelines.yml`) scaffolded.
+- CI/CD pattern chosen + `.github/workflows/` scaffolded.
 - Required first-time read-only architecture scrape via WP-CLI over SSH.
 
 See `development-guides/wp-local-setup.md` for the local environment details and
@@ -178,6 +183,10 @@ restore detail behind the acknowledgement.
 
 ## Pre-flight (every session, before the first dev/deploy operation)
 
+If this is an explicitly selected local-only build, use the local pre-flight in
+[the migration recipe](development-guides/squarespace-to-wordpress.md) instead.
+The following full pre-flight remains mandatory for any hosting-connected operation.
+
 1. **Resolve the project slug** from the user's request, the working
    directory, or by asking. Slugs are kebab-cased.
 
@@ -219,7 +228,7 @@ restore detail behind the acknowledgement.
 8. **Identify the deploy pattern** from `.claude/ci-cd.md`:
    - `full-pipeline` — Git push → CI/CD → staging → manual promote → prod
    - `prod-direct-with-git` — Git push → server pulls from Git → prod
-   - `prod-direct-no-ci` — rsync from local → prod (no Git push step)
+   - `prod-direct-no-ci` — rsync from local → prod (no automated deployment pipeline; source still committed and pushed to GitHub)
 
 You now have everything needed to operate. **Never** ask for SSH
 passphrases, GitHub tokens, or server passwords in chat. If anything's

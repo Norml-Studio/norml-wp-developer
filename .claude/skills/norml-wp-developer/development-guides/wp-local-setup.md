@@ -1,5 +1,7 @@
 # WP Local Setup — Reference
 
+**Starting locally before choosing hosting?** Use the [local-only migration recipe](squarespace-to-wordpress.md). It supports Squarespace captures and HTML mockups, verifies Local and the theme, and keeps remote deployment disabled until full onboarding passes. The hosting-connected steps below apply when you are ready to connect a server.
+
 The skill expects **one running local WordPress environment** per
 project. WP Local (Flywheel / WP Engine) is the default and what the
 skill optimizes for. Alternates are recognized when detected.

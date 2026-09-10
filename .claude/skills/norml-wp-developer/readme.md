@@ -1,10 +1,17 @@
 # Norml WordPress Copilot Advanced
 
+**Start locally or connect hosting.** For a Squarespace mirror or HTML mockup, use
+[local-only migration](development-guides/squarespace-to-wordpress.md): verify Local,
+map editable content and build a separate theme. GitHub and hosting can come later.
+Remote work requires full [hosting onboarding](onboarding.md).
+
 Installed skill: `norml-wp-developer`.
 
-Develop, understand, and deploy a WordPress theme from a CLI runtime. Advanced
-connects the local theme, GitHub, and the hosting server; analyzes the project once;
-and keeps its capability contract and architecture documentation beside the code.
+> Rebuild a Squarespace capture or HTML mockup as editable WordPress locally,
+> then connect hosting and deploy through a verified project contract.
+
+Advanced also develops existing Sage and inherited themes. It keeps the operating
+boundary and architecture documentation beside the code.
 
 ## The problem
 
@@ -16,16 +23,18 @@ That missing context is risky. Theme edits, database commands, and production
 deploys are not interchangeable operations, and inherited themes should not be
 quietly rebuilt around a new stack.
 
-Advanced creates one project contract. It verifies the real connections, captures
-the current architecture, and stores the durable knowledge in the theme repo.
+Advanced creates one project contract. Local-only builds record verified local
+capabilities and disable remote work. Hosting onboarding verifies the connections,
+captures the remote architecture, and stores that knowledge in the theme repo.
 
 ## What it does
 
+- Rebuilds Squarespace captures and HTML mockups as editable WordPress in Local.
 - Develops WordPress theme code locally in Sage or inherited-project mode.
 - Connects and verifies GitHub, production SSH, optional staging SSH, and remote
   WP-CLI.
-- Generates a visible `.claude/capabilities.md` and architecture dossier before
-  development begins.
+- Records verified local capabilities before a local-only build; generates the full
+  hosting-connected architecture dossier during remote onboarding.
 - Implements ACF blocks, templates, components, styles, and WordPress data models.
 - Runs Git branches, commits, CI/CD, staging verification, and production promotion.
 - Synchronizes approved database/uploads workflows and records project history.
@@ -34,6 +43,7 @@ the current architecture, and stores the durable knowledge in the theme repo.
 
 Use Advanced when a request includes code or infrastructure:
 
+- migrate a Squarespace site or turn a mirror/HTML mockup into editable WordPress;
 - create or change a theme, template, component, block, CPT, or taxonomy;
 - inspect WordPress through WP-CLI;
 - connect GitHub or a hosting server;
@@ -47,20 +57,41 @@ Copilot (`norml-wp-manager`).
 
 ## How it works
 
-1. **Install in a CLI runtime.** Claude Code, Codex, or Gemini CLI only.
-2. **Connect the project.** Onboarding records local/theme metadata, requires a
-   readable GitHub origin, builds an SSH alias, and verifies remote WP-CLI.
-3. **Analyze once.** Fixed read-only commands capture the live WordPress
-   application; a bounded local scan captures the theme's structure.
-4. **Explain.** The skill writes `.claude/capabilities.md`,
-   `.claude/architecture.md`, and five generated architecture files.
-5. **Develop locally.** It follows the recorded project mode and existing stack.
-6. **Ship through gates.** GitHub, CI/CD, QA, explicit confirmation, and backup
-   acknowledgement control staging and production.
-7. **Write back.** Decisions and completed work remain in the committed project
-   layer for the next session.
+1. **Install in the project folder.** Run the install command from the target theme
+   project for a project-local skill in Claude Code, Codex or Gemini CLI.
+2. **Choose the starting point.** Local-only onboarding verifies Local, the theme
+   and local WordPress operations. Remote onboarding verifies GitHub, SSH and WP-CLI.
+3. **Record the boundary.** Local-only records say `stage: local-only` and disable
+   deployment. The remote scanner produces the full architecture dossier.
+4. **Build and verify.** Preserve the reference, map pages and editable fields, then
+   build a separate theme. Test frontend appearance and editing in WP Admin.
+5. **Connect before launch.** Complete hosting onboarding, then prepare the theme,
+   content/database, uploads and plugins. A theme-only deploy cannot move a whole site.
+6. **Ship through gates.** Use the documented QA, confirmation and backup checks.
+   Verify the hosted preview before an approved domain switch.
+7. **Write back.** Keep decisions and completed work in the project layer for the
+   next session.
+
+## A local migration run
+
+1. Install [Local](https://localwp.com/), create and start a new WordPress site,
+   then open its theme folder in your terminal agent.
+2. Capture the source with [Mirror Website][mirror]. Keep the capture unchanged in
+   a separate folder/theme or Local site.
+3. Ask Advanced to use local-only mode, inspect the reference and propose editable
+   pages, collections, blocks and menus before building.
+4. Verify every agreed page on desktop/mobile and edit text, images and repeated
+   items in WP Admin. Reconnect forms, bookings or commerce explicitly.
+5. Once local acceptance passes, complete hosting onboarding and the full-site launch
+   checks in the [migration recipe](development-guides/squarespace-to-wordpress.md).
+
+---
 
 ## Project documentation
+
+The tree below describes hosting-connected onboarding. A local-only project starts
+with `CLAUDE.md`, `capabilities.md`, `architecture.md`, `ci-cd.md` and
+`changelog/daily.md`, written from local evidence with remote operations disabled.
 
 ```text
 {theme-root}/.claude/
@@ -79,18 +110,18 @@ Copilot (`norml-wp-manager`).
 ```
 
 Generated files can be replaced by a rescan. Durable decisions belong in
-`CLAUDE.md`; durable history belongs in `changelog/`. Everything in `.claude/` is
-safe to commit because secrets are stored elsewhere.
+`CLAUDE.md`; durable history belongs in `changelog/`. Review `.claude/` before committing;
+it must contain project knowledge, not secrets or private machine paths.
 
 ## Inside the skill
 
 | Path | Role |
 |---|---|
 | `SKILL.md` | CLI development boundary, project modes, onboarding gates, and delivery workflow. |
-| `onboarding.md` | Required GitHub, SSH, WP-CLI, scanner, and project-documentation sequence. |
-| `scripts/` | Cross-platform initialization, architecture scans, sync, SSH checks, and staged deployment. |
-| `development-guides/` | Development conventions, Git workflow, QA, safety, and local WordPress guidance. |
-| `templates/` | Theme-local capabilities, architecture, CI/CD, changelog, docs, and workflow contracts. |
+| `onboarding.md` | Required GitHub, SSH, WP-CLI and scanner sequence for remote work. |
+| `scripts/` | Cross-platform setup, architecture scans, sync, SSH checks and deployment. |
+| `development-guides/` | Local-only migration, conventions, Git workflow, QA and safety. |
+| `templates/` | Project capabilities, architecture, CI/CD, changelog and workflow contracts. |
 | `install.md` | Supported CLI runtimes, prerequisites, first run, and credential rules. |
 
 This is the installed `norml-wp-developer/` source. It stays separate from the
@@ -101,6 +132,9 @@ with the connected theme.
 
 | Need | Example request |
 |---|---|
+| Start a migration | *"Use WordPress Copilot Advanced in local-only mode."* |
+| Make editing real | *"Verify I can edit this site's text, images and navigation in WordPress."* |
+| Connect hosting | *"My local site is approved. Run hosting-connected onboarding."* |
 | First connection | “Set up this project for Norml WordPress Copilot Advanced.” |
 | Explain the project | “Explain this architecture and the limits in capabilities.md.” |
 | Build within the theme | “Add a testimonial ACF block following the existing component system.” |
@@ -112,10 +146,10 @@ with the connected theme.
 ## Requirements
 
 - Claude Code, Codex, or Gemini CLI with terminal and filesystem access.
-- Local theme repo and local WordPress environment.
-- GitHub origin with valid authentication.
-- Production SSH access and remote WP-CLI in the exact WordPress root.
-- A declared CI/CD and backup strategy.
+- Local theme and a running, verified local WordPress environment.
+- Local Git for the theme; GitHub is not required during a local-only build.
+- For remote work: authenticated GitHub origin, production SSH, remote WP-CLI in
+  the exact WordPress root, and a declared CI/CD and backup strategy.
 
 Claude Desktop / Cowork is not supported by Advanced.
 
@@ -141,7 +175,14 @@ GitHub immediately.
 - **Norml WordPress Copilot** — REST/API content and administration; works in
   Desktop / Cowork and terminal runtimes; stores a local site dossier.
 - **Norml WordPress Copilot Advanced** — CLI development and deployment; requires
-  GitHub + SSH + WP-CLI; stores project docs in the theme repo.
+  verified local WordPress first, then GitHub + SSH + WP-CLI for remote work;
+  stores project docs in the theme repo.
+
+## What changed in 1.3.0
+
+- Added Squarespace capture and HTML mockup rebuilding in verified local-only mode.
+- Deferred GitHub and hosting requirements until remote onboarding.
+- Required editable WordPress acceptance and full-site launch checks for migrations.
 
 ## What changed in 1.2.1
 
@@ -165,5 +206,7 @@ GitHub immediately.
 
 ---
 
-_Covers SKILL.md v1.2.1 | Last changelog entry: v1.2.1 | Generated: 2026-08-29. If
+[mirror]: https://norml.studio/skills/mirror-website
+
+_Covers SKILL.md v1.3.0 | Last changelog entry: v1.3.0 | Generated: 2026-09-09. If
 the skill behaves differently, trust `SKILL.md` and regenerate this guide._

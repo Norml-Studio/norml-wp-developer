@@ -1,5 +1,10 @@
 # Install Norml WordPress Copilot Advanced
 
+**Start locally or connect hosting.** For a Squarespace mirror or HTML mockup, use
+[local-only migration](development-guides/squarespace-to-wordpress.md): verify Local,
+map editable content and build a separate theme. GitHub and hosting can come later.
+Remote work requires full [hosting onboarding](onboarding.md).
+
 Public product name: **Norml WordPress Copilot Advanced**. Installed skill:
 `norml-wp-developer`.
 
@@ -10,27 +15,30 @@ project state.
 ## CLI only
 
 Install this skill in Claude Code, Codex, or Gemini CLI. It requires local
-filesystem access, Git, GitHub, SSH, and remote WP-CLI. Do not upload it to Claude
+filesystem access and Git. GitHub, SSH and remote WP-CLI are required for remote work. Do not upload it to Claude
 Desktop / Cowork; use Norml WordPress Copilot (`norml-wp-manager`) there.
 
 ## Install
 
+Run the command from the target project folder, normally the WordPress theme root.
+This is a project-local install. Start your terminal agent from the same project.
+
 ### Claude Code
 
 ```bash
-npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -g -a claude-code
+npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -a claude-code
 ```
 
 ### Codex
 
 ```bash
-npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -g -a codex
+npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -a codex
 ```
 
 ### Gemini CLI
 
 ```bash
-npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -g -a gemini-cli
+npx skills@latest add normlstudio/norml-wordpress-copilot-advanced --skill=norml-wp-developer -a gemini-cli
 ```
 
 Restart the runtime if it does not discover the skill immediately.
@@ -39,17 +47,37 @@ Restart the runtime if it does not discover the skill immediately.
 
 1. Start the local WordPress environment.
 2. Open a terminal in the theme root—the folder containing `style.css`.
-3. Confirm Git is installed and the theme has or can create a GitHub repository.
-4. Confirm you can add an SSH public key to the production hosting account.
-5. Confirm the production WordPress root can run `wp --info` over SSH.
+3. Confirm Git is installed. For a local-only build, hosting and GitHub can wait.
 
-## Run onboarding
+## Start locally without hosting
+
+For a Squarespace capture or HTML mockup, say:
+
+> Use WordPress Copilot Advanced in local-only mode. Inspect my Local site and this
+> mirror, propose the editable WordPress structure, then rebuild the agreed pages.
+
+Follow the [migration recipe](development-guides/squarespace-to-wordpress.md).
+The agent verifies Local and its WordPress/theme paths, creates a local Git repository
+if needed, and records `stage: local-only`. Remote operations remain disabled.
+The hosting setup and architecture scanner scripts are not used in this mode.
+
+Keep the mirror unchanged and build in a separate theme. Verify that intended text,
+images, menus and repeated content can be changed in WP Admin and on the frontend.
+
+## Connect hosting when ready
+
+Before remote work, confirm the theme can connect to an authorized GitHub repository,
+you can add an SSH public key to the hosting account, and the exact remote WordPress
+root can run WP-CLI. Then complete hosting onboarding.
+
+## Run hosting onboarding
 
 Say:
 
 > Set up this project for Norml WordPress Copilot Advanced.
 
-The skill follows [`onboarding.md`](onboarding.md). It does not finish until it has:
+The skill follows [`onboarding.md`](onboarding.md). Hosting onboarding does not
+finish until it has:
 
 - connected and read-verified the GitHub origin;
 - connected production SSH;
@@ -60,19 +88,22 @@ The skill follows [`onboarding.md`](onboarding.md). It does not finish until it 
 
 ## Verify
 
-After onboarding, ask:
+After either onboarding route, ask:
 
 > Explain this project and show me the boundaries in capabilities.md.
 
-Then run:
-
-```bash
-git status --short
-git remote -v
-```
+Check local Git state with `git status --short`. After hosting onboarding,
+use `git remote -v` to check the connected GitHub origin.
 
 The generated `.claude/` files should be reviewed and committed with the theme.
 Connection metadata and secrets remain outside the repository.
+
+## Launch the whole site
+
+Initial migration needs the WordPress content/database, uploads and required plugins
+as well as the theme. Follow the migration recipe's host-specific transfer and QA
+steps. Preview on the host before approving the domain switch; preserve email DNS
+records and keep Squarespace available until launch verification passes.
 
 ## Credential rules
 
@@ -84,7 +115,12 @@ Connection metadata and secrets remain outside the repository.
 
 ## Updating
 
-Re-run the same install command to obtain a newer package through the Skills CLI.
+Re-run the same install command from the same project folder to obtain a newer
+package through the Skills CLI.
 Skill updates do not overwrite a project's theme-local `.claude/` layer. Run the
 architecture scanner when the new version changes the generated documentation
 contract.
+
+## Install from the website ZIP
+
+Download the skill ZIP from its Norml Studio page and extract the single `norml-wp-developer` folder. For a project-local install, place it under `.claude/skills/` for Claude Code, `.agents/skills/` for Codex, or `.gemini/skills/` for Gemini CLI, inside the target project. Open your terminal agent from that project and restart it if needed. This remains a terminal workflow; do not upload the ZIP into Desktop/Cowork.
